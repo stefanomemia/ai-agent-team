@@ -1,10 +1,28 @@
 # AI Agent Team + AI Video Agent
 
-A personal project: a team of AI agents that share out the work across **free** models, and a video pipeline built on top of it that turns a trending topic into a finished vertical video, ready for approval and publishing.
+**A team of free AI models does the work. Claude checks it. Nothing gets published until you click Approve.**
 
-> **How it was built.** I am not a programmer. I designed the system, set the requirements and the rules, and tested and checked every result. The code was written by Claude Code (Anthropic) under my direction.
+Two connected projects:
+
+1. **Agent Team:** an orchestrator on a free model (Gemini Flash-Lite) splits a task and hands each step to team members on free providers (Google AI Studio, OpenRouter, Groq, NVIDIA NIM, or local models via Ollama). **Claude joins as reviewer** through a small MCP bridge to the official Claude Code CLI, capped at 3 calls per task.
+2. **AI Video Agent:** a local app that goes from a trending topic to a finished vertical video: script, images, voice, karaoke subtitles, cover. **Measured: an 86-second video in about 3.7 minutes on a laptop with a 4 GB RTX 3050**, all with free, commercially licensed models.
+
+`free models only` · `Claude as reviewer via MCP` · `human approval before publishing` · `MIT licence`
 
 *[Versione italiana più sotto](#in-italiano).*
+
+```
+ trending topic ──> script (agent team) ──> images (SD 1.5 + LCM, 4 GB GPU)
+                                         ──> voice (Kokoro) ──> subtitles (faster-whisper)
+                                         ──> cover ──> [ YOU: Approve ] ──> scheduled post
+```
+
+**Why it's built this way:**
+- **No surprise bills:** the bridge strips `ANTHROPIC_API_KEY` and never touches the login token, so Claude can't silently switch to paid API billing.
+- **Least privilege:** Claude can read, or edit inside one folder. It never gets a shell.
+- **No misinformation by default:** every factual claim in a news video needs 2 cited sources, or rendering is blocked. No realistic images or voices of real people.
+
+> **How it was built.** I am not a programmer. I designed the system, set the requirements and the rules, and tested and checked every result. The code was written by Claude Code (Anthropic) under my direction.
 
 ---
 
