@@ -1,0 +1,15 @@
+# Install torch first with the CUDA build that matches your GPU: https://pytorch.org/get-started/locally/
+torch==2.14.1
+accelerate==1.15.0
+diffusers==0.43.0
+transformers==5.22.2
+peft==0.21.2
+faster-whisper==1.2.1
+kokoro-onnx==0.6.1
+onnxruntime==1.31.1
+gradio==6.32.0
+numpy==2.5.4
+pillow==13.0.0
+requests==2.34.2
+soundfile==0.14.0
+tzdata==2026.6

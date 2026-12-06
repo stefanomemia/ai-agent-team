@@ -1,0 +1,15 @@
+# secrets and personal data: never commit
+.env
+*.dpapi
+video-agent/data/
+# large or generated files
+video-agent/models/
+video-agent/output/
+video-agent/backgrounds/
+harness/out/
+harness/standard.agent.cordis.yml
+workspace/
+backup/
+.venv/
+__pycache__/
+*.log

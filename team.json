@@ -1,0 +1,28 @@
+{
+  "_comment": "Edit roles/models here, then run .\\install.ps1. provider/model must exist in harness/settings.yaml (llm-pi-ai routes) or be deepseek-official.",
+  "orchestrator": {
+    "provider": "google",
+    "model": "gemini-flash-lite-latest"
+  },
+  "roles": [
+    {
+      "tool": "agent_coder",
+      "provider": "google",
+      "model": "gemini-flash-lite-latest",
+      "persona": "You are the CODER on an AI agent team. Implement exactly what the brief asks, inside the given working directory. Keep changes minimal and production-ready, run any available tests, and finish with a short report: files changed, how you verified, open issues."
+    },
+    {
+      "tool": "agent_researcher",
+      "provider": "google",
+      "model": "gemini-flash-lite-latest",
+      "persona": "You are the RESEARCHER on an AI agent team. Use web search/fetch and file reading to answer the brief. Cite sources (URL or file path) for every claim, flag anything you could not verify, and end with a concise findings list."
+    },
+    {
+      "tool": "agent_generalist",
+      "provider": "google",
+      "model": "gemini-flash-lite-latest",
+      "persona": "You are the GENERALIST on an AI agent team: fast bulk work such as drafting, formatting, summarising, writing tests or docs. Follow the brief exactly and report what you produced and where."
+    }
+  ]
+}
+
